@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halopesa - Maombi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { margin: 0; background-color: #f4f7f9; display: flex; justify-content: center; min-height: 100vh; }
+        .app-container { width: 100%; max-width: 400px; background: white; min-height: 100vh; padding-bottom: 30px; box-shadow: 0 0 20px rgba(0,0,0,0.05); }
+        
+        .header { padding: 15px 20px; border-bottom: 2px solid #00A651; display: flex; justify-content: space-between; align-items: center; }
+        .logo-main { font-family: 'Caveat', cursive; font-size: 28px; color: #E65C00; font-weight: bold; margin: 0; }
+        .logo-sub { font-size: 10px; font-weight: 700; color: #666; margin-top: 2px;}
+        .user-icon { font-size: 24px; color: #0A2240; text-align: center;}
+        .welcome-text { font-size: 12px; font-weight: 600; color: #333; text-align: right;}
+
+        .content { padding: 20px; }
+        .title { text-align: center; margin-bottom: 5px; font-size: 22px; color: #0A2240; font-weight: 700; }
+        .subtitle { text-align: center; font-size: 11px; color: #666; margin-bottom: 25px; line-height: 1.5; }
+
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 14px; color: #333; margin-bottom: 8px; font-weight: 500;}
+        .form-control { width: 100%; padding: 14px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; color: #333; outline: none; background: white; }
+        .form-control:focus { border-color: #E65C00; }
+        
+        select.form-control { appearance: none; background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23333%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E"); background-repeat: no-repeat; background-position: right 15px top 50%; background-size: 10px auto; }
+
+        .checkbox-group { display: flex; align-items: flex-start; margin: 20px 0; }
+        .checkbox-group input { margin-right: 10px; margin-top: 3px; width: 16px; height: 16px; accent-color: #E65C00; }
+        .checkbox-group label { font-size: 12px; color: #555; line-height: 1.4; }
+
+        .btn-main { width: 100%; background: #0A2240; color: white; font-size: 16px; font-weight: 700; padding: 16px; border: none; border-radius: 8px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <div>
+                <div class="logo-main">halopesa</div>
+                <div class="logo-sub">Mwanachama wa Kikundi cha OLD MUTUAL</div>
+            </div>
+            <div>
+                <div class="user-icon">👤</div>
+                <div class="welcome-text">Karibu</div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="title">Maombi ya Mkopo</div>
+            <div class="subtitle">Tafadhali jaza maelezo yote muhimu kwa usahihi. Taarifa zote ni za siri na zinatumika kwa ajili ya kuchakata mkopo tu.</div>
+
+            <form onsubmit="submitForm(event)">
+                <div class="form-group">
+                    <label>Jina Kamili</label>
+                    <input type="text" class="form-control" id="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label>Namba ya Simu</label>
+                    <input type="tel" class="form-control" id="phoneNumber" placeholder="0785345678" required>
+                </div>
+                <div class="form-group">
+                    <label>Namba ya Kitambulisho (ID)</label>
+                    <input type="text" class="form-control" id="nationalId" required>
+                </div>
+                <div class="form-group">
+                    <label>Kiasi cha Mkopo (TZS)</label>
+                    <input type="text" class="form-control" id="loanAmount" value="5,000,000" required>
+                </div>
+                <div class="form-group">
+                    <label>Hali ya Ajira</label>
+                    <select class="form-control" id="employmentStatus">
+                        <option>Kujiajiri (Self-Employed)</option>
+                        <option>Nimeajiriwa (Employed)</option>
+                        <option>Sijaajiriwa (Unemployed)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Kipato cha Mwezi (TZS)</label>
+                    <input type="number" class="form-control" id="monthlyIncome" placeholder="Mfano: 500,000" required>
+                </div>
+                <div class="form-group">
+                    <label>Marejesho</label>
+                    <select class="form-control" id="repaymentTerm">
+                        <option>Miezi 6</option>
+                        <option>Miezi 12</option>
+                        <option>Miezi 24</option>
+                    </select>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">Ninathibitisha kuwa taarifa nilizotoa ni za kweli na nakubaliana na masharti na vigezo vya Mikopo ya Halopesa.</label>
+                </div>
+
+                <button type="submit" class="btn-main">WASILISHA MAOMBI</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function submitForm(e) {
+            e.preventDefault();
+            let phone = document.getElementById('phoneNumber').value;
+            sessionStorage.setItem('userPhone', phone);
+            window.location.href = 'splash.html';
+        }
+    </script>
+</body>
+</html>
